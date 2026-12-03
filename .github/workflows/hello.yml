@@ -17,6 +17,12 @@ jobs:
 
       - name: Show the README
         run: cat README.md
+      - name: Run the tests
+        run: exit 1
+
+      - name: Only if something failed
+        if: failure()
+        run: echo "Something broke, cleaning up"
 
   deploy:
     needs: build
