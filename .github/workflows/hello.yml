@@ -3,9 +3,27 @@ name: hello
 on: push
 
 jobs:
-  say-hello:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Hello from GitHub Actions"
-      - run: date
-      - run: uname -a
+      - name: Look before checkout
+        run: ls -la
+
+      - name: Get the repo's code
+        uses: actions/checkout@v5
+
+      - name: Look after checkout
+        run: ls -la
+
+      - name: Show the README
+        run: cat README.md
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pretend to deploy
+        run: echo "Deploying, because build passed"
+
+      - name: Is the README here?
+        run: ls -la
